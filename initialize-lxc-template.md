@@ -38,6 +38,10 @@ sed -i 's/.*FLAGS.*/FLAGS="--tun=userspace-networking"/' /etc/default/tailscaled
 # https://serverfault.com/questions/84521/automate-dpkg-reconfigure-tzdata/84528#84528
 ln -fs /usr/share/zoneinfo/America/Detroit /etc/localtime
 dpkg-reconfigure -f noninteractive tzdata
+
+# Automatic updates (select yes at prompt)
+apt install unattended-upgrades -y
+dpkg-reconfigure unattended-upgrades
 ```
 
 # Individual post-clone setup
